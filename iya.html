@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Maaf Terlucu di Dunia ✨</title>
+    
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fce4ec; 
+            color: #d81b60; 
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 50px; 
+            margin-top: 30px;
+            position: relative;
+            height: 100px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s ease;
+        }
+
+        #yesBtn {
+            background-color: #4caf50; 
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 10; 
+        }
+
+        #noBtn {
+            background-color: #f44336; 
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: absolute; 
+            transition: all 0.5s ease;
+            transform: translate(150px, 0); 
+            left: 0;
+            top: 0;
+            width: 150px;
+        }
+
+        #hiddenMessage {
+            margin-top: 40px;
+            font-size: 2em;
+            color: #007bff;
+            display: none;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>🚨 Peringatan Penting! Ada yang Mau Bilang Maaf! 🥺</h1>
+
+    <div class="message">
+        Aku tahu aku salah banget, dan aku benar-benar menyesalinya. Demi membuktikan penyesalanku, aku buatkan *website* ini. Tolong, maafin aku ya, Sayang? 🙏
+    </div>
+    
+    <div class="button-container">
+        <button id="yesBtn" class="btn" onclick="handleYes()">Tentu, Aku Maafin Kamu! ❤️</button>
+        <button id="noBtn" class="btn" onmouseover="moveNoButton()">Belum Mau Maafin 😡</button>
+    </div>
+    
+    <div id="hiddenMessage">
+        YESS! Makasih banyak ya, Sayangku! Love you! Sekarang, peluk dari jauh! 🤗
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const container = document.querySelector('.button-container');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+
+        function moveNoButton() {
+            const containerWidth = container.offsetWidth;
+            const containerHeight = container.offsetHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const newX = Math.random() * (window.innerWidth - btnWidth - 50);
+            const newY = Math.random() * (window.innerHeight - btnHeight - 50);
+
+            noBtn.style.position = 'fixed'; 
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+
+        function handleYes() {
+            alert("Terima kasih banyak ya Sayang, aku janji nggak akan ulangi lagi! 💖");
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            hiddenMessage.style.display = 'block';
+        }
+
+        noBtn.addEventListener('touchstart', moveNoButton);
+        noBtn.addEventListener('click', () => {
+            alert("Eits! Nggak semudah itu, harus klik 'Ya'! 😉");
+        });
+
+    </script>
+
+</body>
+</html>
